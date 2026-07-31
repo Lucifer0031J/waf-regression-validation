@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAF Regression Validation Platform</title>
+    <meta name="description" content="Enterprise WAF and CRS Regression Validation Dashboard">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <img src="./waf_platform_logo.jpg" alt="WAF Platform Logo" class="logo-img">
+                <h1 class="logo-text">WAF<span class="highlight">Validator</span></h1>
+            </div>
+            <nav class="main-nav">
+                <a href="#" class="nav-item active" data-target="dashboard-view">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="projects-view">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                    Projects
+                </a>
+                <a href="#" class="nav-item" data-target="reports-view">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Reports
+                </a>
+                <a href="#" class="nav-item" data-target="settings-view">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search projects, runs, or rules...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <div class="content-view active" id="dashboard-view">
+                <div class="page-header">
+                    <h2>Executive Summary</h2>
+                    <button class="btn btn-primary" id="btn-new-scan">Run New Scan</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <h3>Applications Tested</h3>
+                        <div class="stat-value text-gradient-primary" id="stat-apps">1</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>Pages Crawled</h3>
+                        <div class="stat-value text-gradient-primary" id="stat-pages">824</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>Blocked Requests</h3>
+                        <div class="stat-value text-warning" id="stat-blocks">14</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>False Positives</h3>
+                        <div class="stat-value text-danger" id="stat-fp">11</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel glass recent-runs">
+                        <div class="panel-header">
+                            <h3>Recent Validation Runs</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Run ID</th>
+                                        <th>Project</th>
+                                        <th>Status</th>
+                                        <th>WAF Vendor</th>
+                                        <th>Time</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="runs-table-body">
+                                    <!-- Dynamic rows -->
+                                    <tr>
+                                        <td colspan="6" class="text-center">Loading runs...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="panel glass waf-rules">
+                        <div class="panel-header">
+                            <h3>Top Triggered WAF Rules</h3>
+                        </div>
+                        <ul class="rule-list" id="rule-list">
+                            <li class="rule-item">
+                                <div class="rule-info">
+                                    <span class="rule-id">942100</span>
+                                    <span class="rule-desc">SQL Injection Detected</span>
+                                </div>
+                                <div class="rule-count">43 triggers</div>
+                            </li>
+                            <li class="rule-item">
+                                <div class="rule-info">
+                                    <span class="rule-id">941160</span>
+                                    <span class="rule-desc">XSS Filter</span>
+                                </div>
+                                <div class="rule-count">12 triggers</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scan Modal -->
+            <div class="modal-overlay hidden" id="scan-modal">
+                <div class="modal glass">
+                    <div class="modal-header">
+                        <h3>Start Validation Scan</h3>
+                        <button class="close-btn" id="btn-close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Target URL</label>
+                            <input type="text" id="scan-url" class="form-control" placeholder="https://uat.example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>WAF Vendor</label>
+                            <select id="scan-waf" class="form-control">
+                                <option>OWASP ModSecurity CRS</option>
+                                <option>Cloudflare WAF</option>
+                                <option>F5 Advanced WAF</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary w-100" id="btn-submit-scan">Initiate Crawl</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="./js/app.js"></script>
+</body>
+</html>
